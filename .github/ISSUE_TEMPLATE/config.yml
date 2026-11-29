@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题 / 先看文档
+    url: https://github.com/Mercuria0321/answer-typer#readme
+    about: 启动、输入、窗口位置等问题，README 里基本都有答案。
+  - name: 查看已知限制
+    url: https://github.com/Mercuria0321/answer-typer#已知限制
+    about: 图片/格式打不出来、字数被截断、密码框无效等，属于已知限制。

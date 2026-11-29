@@ -1,5 +1,11 @@
 # Answer Typer · 打字机
 
+[![release](https://img.shields.io/github/v/release/Mercuria0321/answer-typer?color=blue)](../../releases/latest)
+[![license](https://img.shields.io/github/license/Mercuria0321/answer-typer)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4)](../../releases/latest)
+
+**中文** · [English](README.en.md)
+
 把剪贴板里的文字，以**真实键盘输入**的方式送进任意输入框。
 
 专治一类网站：富文本答题框禁用了粘贴，Ctrl+V 要么没反应，要么文字能显示但一换题、一刷新就消失。
@@ -8,7 +14,9 @@
 复制答案  →  点进输入框  →  点【开始输入】  →  自动逐字打完
 ```
 
-![界面截图](docs/screenshot.png)
+![演示](docs/demo.gif)
+
+<sub>演示：左侧是目标输入框（逐字出现），右侧是打字机窗口。没开加速，实际就是这个速度。</sub>
 
 ---
 
@@ -44,10 +52,27 @@ SendInput(2, a, Marshal.SizeOf(typeof(INPUT)));
 
 因为是码点直接输入，中文、标点、换行都不需要输入法，也不会有候选框。
 
+## 下载
+
+去 [Releases](../../releases/latest) 下 `answer-typer-v1.0.0.zip`，解压到任意目录即可，无需安装。
+
+```
+answer-typer/
+├── answer-typer.ps1    主程序
+├── answer-typer.cmd    启动器（双击这个）
+├── 使用说明.txt
+├── README.md
+└── LICENSE
+```
+
+系统要求：Windows 10 / 11，自带 PowerShell 5.1 即可，不需要装任何东西。
+
+> 为什么不提供 .exe：自己编译的二进制没有签名，每次双击都会被 Microsoft Defender SmartScreen 拦住。用 PowerShell 承载界面就不会有这个问题。详见[下文](#为什么是-powershell-脚本不是-exe)。
+
 ## 用法
 
 1. 复制要输入的文字（Ctrl+C）
-2. 双击 `打字机` 快捷方式（或运行下面的命令）
+2. 双击 `answer-typer.cmd`（或建个快捷方式指向它）
 3. 用鼠标点进目标输入框，让光标在里面闪
 4. 窗口底部确认「目标窗口：xxx」是你要输入的地方
 5. 点【开始输入】

@@ -10,4 +10,4 @@
 # 编辑器
 .vs/
 .idea/
-*.user
+*.userdist/
