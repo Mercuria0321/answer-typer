@@ -44,6 +44,24 @@ To the OS and the browser this is indistinguishable from you pressing keys. It n
 
 Because it sends code points directly, Chinese, punctuation and newlines need no IME and produce no candidate window.
 
+## Download
+
+Grab `answer-typer-v1.0.1.zip` from [Releases](https://github.com/Mercuria0321/answer-typer/releases/latest) and unzip anywhere. No installation.
+
+The archive contains five files at the top level (no subfolders):
+
+```
+answer-typer.ps1    the program
+answer-typer.cmd    launcher — double-click this
+使用说明.txt         Chinese quick manual
+README.md
+LICENSE
+```
+
+Requires Windows 10 / 11 with the bundled PowerShell 5.1.
+
+> Why no .exe: a self-compiled binary has no code-signing reputation, so Microsoft Defender SmartScreen blocks it on every launch. Hosting the UI in PowerShell avoids that entirely.
+
 ## Usage
 
 1. Copy the text you want (Ctrl+C)

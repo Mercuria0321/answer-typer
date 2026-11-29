@@ -56,13 +56,14 @@ SendInput(2, a, Marshal.SizeOf(typeof(INPUT)));
 
 去 [Releases](https://github.com/Mercuria0321/answer-typer/releases/latest) 下 `answer-typer-v1.0.1.zip`，解压到任意目录即可，无需安装。
 
+解压后得到 5 个文件（没有子目录）：
+
 ```
-answer-typer/
-├── answer-typer.ps1    主程序
-├── answer-typer.cmd    启动器（双击这个）
-├── 使用说明.txt
-├── README.md
-└── LICENSE
+answer-typer.ps1    主程序
+answer-typer.cmd    启动器（双击这个）
+使用说明.txt
+README.md
+LICENSE
 ```
 
 系统要求：Windows 10 / 11，自带 PowerShell 5.1 即可，不需要装任何东西。
