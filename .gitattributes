@@ -3,7 +3,7 @@
 
 # 脚本保持 CRLF（PowerShell 5.1 友好）；BOM 由内容本身保证
 *.ps1 text eol=crlf
-*.cmd text eol=crlf
+*.cmd -text
 
 # 二进制
 *.png binary
