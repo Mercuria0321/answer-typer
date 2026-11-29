@@ -53,14 +53,14 @@ Because it sends code points directly, Chinese, punctuation and newlines need no
 5. Press **开始输入** (Start)
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\answer-typer.ps1
 ```
 
 Optional:
 
 ```powershell
 # 2 ms per character (default 6; lower is faster)
-powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1 -Speed 2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\answer-typer.ps1 -Speed 2
 ```
 
 ### UI
@@ -78,7 +78,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1 -Spee
 - Opens at the bottom-right, 24 px from the edges, clear of the taskbar
 - Drag the title bar to move it; the position is remembered on close
 - A remembered position off-screen (monitor change, resolution change) falls back to the bottom-right
-- Stored in `打字机-位置.txt` next to the script; delete it to reset
+- Stored in `answer-typer-position.txt` next to the script; delete it to reset
 
 ## Why PowerShell instead of an .exe
 
@@ -99,7 +99,7 @@ Hosting the WinForms UI inside PowerShell (signed by Microsoft, present on every
 
 - Runs entirely locally, no network access
 - Reads the clipboard and synthesizes keystrokes; writes nothing except the position file and an error log
-- The source is `src/answer-typer.ps1` — readable line by line in Notepad
+- The source is `answer-typer.ps1` — readable line by line in Notepad
 
 Worth stating plainly: "reads the clipboard + synthesizes keystrokes" is also the behavioural signature of a keylogger, and some security products will flag it. That comes with the territory; judge for yourself whether you trust it.
 

@@ -29,7 +29,7 @@ assignees: ''
 
 ## 错误日志
 
-如果生成了 `打字机-错误.txt`，请粘贴：
+如果生成了 `answer-typer-error.txt`，请粘贴：
 
 ```text
 

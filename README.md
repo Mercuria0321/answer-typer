@@ -1,8 +1,8 @@
 # Answer Typer · 打字机
 
-[![release](https://img.shields.io/github/v/release/Mercuria0321/answer-typer?color=blue)](../../releases/latest)
+[![release](https://img.shields.io/github/v/release/Mercuria0321/answer-typer?color=blue)](https://github.com/Mercuria0321/answer-typer/releases/latest)
 [![license](https://img.shields.io/github/license/Mercuria0321/answer-typer)](LICENSE)
-[![platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4)](../../releases/latest)
+[![platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4)](https://github.com/Mercuria0321/answer-typer/releases/latest)
 
 **中文** · [English](README.en.md)
 
@@ -54,7 +54,7 @@ SendInput(2, a, Marshal.SizeOf(typeof(INPUT)));
 
 ## 下载
 
-去 [Releases](../../releases/latest) 下 `answer-typer-v1.0.0.zip`，解压到任意目录即可，无需安装。
+去 [Releases](https://github.com/Mercuria0321/answer-typer/releases/latest) 下 `answer-typer-v1.0.1.zip`，解压到任意目录即可，无需安装。
 
 ```
 answer-typer/
@@ -78,14 +78,14 @@ answer-typer/
 5. 点【开始输入】
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\answer-typer.ps1
 ```
 
 可选参数：
 
 ```powershell
 # 每字符间隔 2 毫秒（默认 6，越小越快）
-powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1 -Speed 2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\answer-typer.ps1 -Speed 2
 ```
 
 ### 界面
@@ -103,7 +103,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1 -Spee
 - 默认出现在屏幕右下角，离边缘 24px，不压任务栏
 - 拖标题栏可随意移动，关闭时记住位置
 - 记录的位置若超出屏幕范围（换显示器、改分辨率），自动回退到右下角
-- 位置保存在脚本同目录的 `打字机-位置.txt`，删掉即恢复默认
+- 位置保存在脚本同目录的 `answer-typer-position.txt`，删掉即恢复默认
 
 ## 为什么是 PowerShell 脚本，不是 exe
 
@@ -124,7 +124,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\src\answer-typer.ps1 -Spee
 
 - 纯本地运行，不联网
 - 只读剪贴板 + 模拟键盘，不读写文件（除位置文件和错误日志）
-- 源码就是 `src/answer-typer.ps1` 本身，可用记事本逐行阅读
+- 源码就是 `answer-typer.ps1` 本身，可用记事本逐行阅读
 
 需要说明的是：这类程序的行为特征（读剪贴板 + 模拟按键）和键盘记录器一致，部分安全软件会拦。这是它的性质决定的，请自行判断是否信任。
 

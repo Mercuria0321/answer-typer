@@ -1,6 +1,6 @@
 # 运行时生成
-打字机-位置.txt
-打字机-错误.txt
+answer-typer-position.txt
+answer-typer-error.txt
 
 # 编译产物（本仓库不再提供 exe）
 *.exe

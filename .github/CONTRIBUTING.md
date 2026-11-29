@@ -19,7 +19,7 @@
 ```powershell
 # 语法检查（必须 0 错误）
 $e = $null
-[void][System.Management.Automation.Language.Parser]::ParseFile("src\answer-typer.ps1", [ref]$null, [ref]$e)
+[void][System.Management.Automation.Language.Parser]::ParseFile("answer-typer.ps1", [ref]$null, [ref]$e)
 $e.Count
 ```
 
@@ -41,7 +41,7 @@ $e.Count
 - Windows 版本与显示缩放（如 150%）
 - 目标是什么程序/网站（能说就说，不方便可略）
 - 状态栏最后显示的文字
-- 同目录下 `打字机-错误.txt` 的内容（如果有）
+- 同目录下 `answer-typer-error.txt` 的内容（如果有）
 
 ## 提交信息
 

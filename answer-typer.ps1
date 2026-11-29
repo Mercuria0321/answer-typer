@@ -96,8 +96,8 @@ public class KB
 }
 '@
 
-$logPath = Join-Path $PSScriptRoot '打字机-错误.txt'
-$posFile = Join-Path $PSScriptRoot '打字机-位置.txt'
+$logPath = Join-Path $PSScriptRoot 'answer-typer-error.txt'
+$posFile = Join-Path $PSScriptRoot 'answer-typer-position.txt'
 
 function Get-DefaultLocation {
     param($f)

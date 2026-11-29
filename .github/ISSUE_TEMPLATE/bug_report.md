@@ -20,12 +20,12 @@ assignees: ''
 ## 启动方式
 
 - [ ] 桌面快捷方式
-- [ ] 直接运行 `src\answer-typer.ps1`
-- [ ] 命令行 `powershell -ExecutionPolicy Bypass -File .\src\answer-typer.ps1`
+- [ ] 直接运行 `answer-typer.ps1`
+- [ ] 命令行 `powershell -ExecutionPolicy Bypass -File .\answer-typer.ps1`
 
 ## 有没有生成日志
 
-同目录下是否存在 `打字机-错误.txt`？有的话请粘贴内容：
+同目录下是否存在 `answer-typer-error.txt`？有的话请粘贴内容：
 
 ```text
 
