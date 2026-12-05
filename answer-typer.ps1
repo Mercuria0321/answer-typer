@@ -128,7 +128,7 @@ try {
 
     $form = New-Object System.Windows.Forms.Form
     $form.Text = '打字机'
-    $form.ClientSize = New-Object System.Drawing.Size(500, 268)
+    $form.ClientSize = New-Object System.Drawing.Size(500, 300)
     $form.FormBorderStyle = 'FixedDialog'
     $form.MaximizeBox = $false
     $form.MinimizeBox = $true
@@ -173,16 +173,23 @@ try {
     $refresh.SetBounds(330, 100, 153, 56)
     $form.Controls.Add($refresh)
 
+    $clean = New-Object System.Windows.Forms.CheckBox
+    $clean.Text = '自动清洗 Markdown 符号（** ✳ # ` 等）'
+    $clean.Font = New-Object System.Drawing.Font('Microsoft YaHei', 9.5)
+    $clean.SetBounds(18, 158, 465, 26)
+    $clean.Checked = $true
+    $form.Controls.Add($clean)
+
     $status = New-Object System.Windows.Forms.Label
     $status.Font = New-Object System.Drawing.Font('Microsoft YaHei', 9.5)
     $status.ForeColor = [System.Drawing.Color]::FromArgb(0, 110, 200)
-    $status.SetBounds(18, 168, 465, 58)
+    $status.SetBounds(18, 192, 465, 58)
     $form.Controls.Add($status)
 
     $target = New-Object System.Windows.Forms.Label
     $target.Font = New-Object System.Drawing.Font('Microsoft YaHei', 9)
     $target.ForeColor = [System.Drawing.Color]::FromArgb(120, 120, 120)
-    $target.SetBounds(18, 232, 388, 26)
+    $target.SetBounds(18, 256, 388, 26)
     $target.AutoEllipsis = $true
     $target.Text = '目标窗口：(还没记录)'
     $form.Controls.Add($target)
@@ -190,27 +197,74 @@ try {
     $btnHome = New-Object System.Windows.Forms.Button
     $btnHome.Text = '归位'
     $btnHome.Font = New-Object System.Drawing.Font('Microsoft YaHei', 9)
-    $btnHome.SetBounds(412, 228, 70, 28)
+    $btnHome.SetBounds(412, 252, 70, 28)
     $form.Controls.Add($btnHome)
 
     function Get-ClipSafe {
         try { return (Get-Clipboard -Raw) } catch { return $null }
     }
 
+    function ConvertTo-PlainText {
+        param([string]$raw)
+        if ([string]::IsNullOrEmpty($raw)) { return $raw }
+        $s = $raw -replace "`r`n", "`n" -replace "`r", "`n"
+
+        # 表格分隔行（|---|---|）整行丢弃
+        $s = [regex]::Replace($s, '(?m)^[ \t]*\|?[ \t:\-]*-[ \t:\|\-]*$', '')
+        # 标题符号  ## 标题
+        $s = [regex]::Replace($s, '(?m)^[ \t]{0,3}#{1,6}[ \t]+', '')
+        # 引用符号  > 引用
+        $s = [regex]::Replace($s, '(?m)^[ \t]{0,3}>+[ \t]?', '')
+        # 列表符号（保留缩进）  - 项  * 项  + 项
+        $s = [regex]::Replace($s, '(?m)^([ \t]*)[-*+][ \t]+', '$1')
+        # 图片与链接  [文字](url)  ![图](url)
+        $s = [regex]::Replace($s, '!\[([^\]]*)\]\([^)]*\)', '$1')
+        $s = [regex]::Replace($s, '\[([^\]]+)\]\([^)]*\)', '$1')
+        # 粗体 / 删除线 / 行内代码
+        $s = $s.Replace('**', '').Replace('__', '').Replace('~~', '').Replace('`', '')
+        # 单星号/下划线斜体（两侧不能是字母数字，避免误伤 2*3*4、snake_case）
+        $s = [regex]::Replace($s, '(?<![\w*])\*([^*\n]+?)\*(?![\w*])', '$1')
+        $s = [regex]::Replace($s, '(?<![\w_])_([^_\n]+?)_(?![\w_])', '$1')
+        # 表格数据行：去掉两端竖线，中间竖线换成空格
+        $lines = $s -split "`n"
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match '^[ \t]*\|.*\|[ \t]*$') {
+                $row = $lines[$i].Trim().Trim('|')
+                $row = ($row -replace '\|', ' ') -replace '[ \t]{2,}', ' '
+                $lines[$i] = $row.Trim()
+            }
+        }
+        $s = $lines -join "`n"
+        # 装饰性符号
+        $s = [regex]::Replace($s, '[\u2733\u2731\u2732\u273B\u273C\u2728\u2705\u2747]', '')
+        # 零宽字符
+        $s = [regex]::Replace($s, '[\u200B-\u200D\uFEFF]', '')
+        # 连续空行压成一行
+        $s = [regex]::Replace($s, "`n{3,}", "`n`n")
+        return $s.Trim()
+    }
     function Update-ClipInfo {
         $t = Get-ClipSafe
         if ($null -eq $t) { $script:clipInfo.Text = '读不到剪贴板。'; return }
         $s = $t.Trim()
         if ($s.Length -eq 0) { $script:clipInfo.Text = '剪贴板是空的。先复制答案（Ctrl+C）。'; return }
-        $head = $s
+        $body = $t
+        if ($clean.Checked) { $body = ConvertTo-PlainText $t }
+        $head = $body.Trim()
+        if ($head.Length -eq 0) { $script:clipInfo.Text = '清洗后一个字都不剩，检查一下剪贴板内容。'; return }
         if ($head.Length -gt 40) { $head = $head.Substring(0, 40) + [char]0x2026 }
         $head = $head -replace "`r?`n", ' '
-        $script:clipInfo.Text = ("剪贴板里已有 " + $t.Length + " 个字符：`r`n" + $head)
+        if ($clean.Checked) {
+            $script:clipInfo.Text = ("剪贴板 " + $t.Trim().Length + " 字 → 清洗后 " + $body.Trim().Length + " 字：`r`n" + $head)
+        } else {
+            $script:clipInfo.Text = ("剪贴板里已有 " + $t.Trim().Length + " 个字符：`r`n" + $head)
+        }
     }
 
     Update-ClipInfo
 
     $refresh.Add_Click({ Update-ClipInfo; $script:status.Text = '已重新读取剪贴板。' })
+    $clean.Add_CheckedChanged({ Update-ClipInfo })
 
     $btnHome.Add_Click({
         $form.Location = Get-DefaultLocation $form
@@ -238,7 +292,9 @@ try {
         if ($null -eq $t -or $t.Trim().Length -eq 0) { $status.Text = '剪贴板是空的，先复制答案（Ctrl+C）。'; return }
         if ($prevWin -eq [IntPtr]::Zero -or -not [KB]::Usable($prevWin)) { $status.Text = '还没记住目标窗口：先把光标点进答题框（等半秒），再点开始。'; return }
 
+        if ($clean.Checked) { $t = ConvertTo-PlainText $t }
         $text = ($t -replace "`r`n", "`n" -replace "`r", "`n").TrimEnd([char]10)
+        if ($text.Trim().Length -eq 0) { $status.Text = '清洗后没有可输入的内容。'; return }
         $go.Enabled = $false
         $refresh.Enabled = $false
 

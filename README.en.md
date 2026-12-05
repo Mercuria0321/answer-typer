@@ -46,7 +46,7 @@ Because it sends code points directly, Chinese, punctuation and newlines need no
 
 ## Download
 
-Grab `answer-typer-v1.0.1.zip` from [Releases](https://github.com/Mercuria0321/answer-typer/releases/latest) and unzip anywhere. No installation.
+Grab the latest zip from [Releases](https://github.com/Mercuria0321/answer-typer/releases/latest) and unzip anywhere. No installation.
 
 The archive contains five files at the top level (no subfolders):
 
@@ -88,9 +88,33 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\answer-typer.ps1 -Speed 2
 | **开始输入** | Types the clipboard into the remembered target window |
 | **重新读取剪贴板** | Re-reads the clipboard and updates the character count |
 | **归位** | Moves the window back to the bottom-right corner |
+| **自动清洗 Markdown** | On by default; strips ` ** `, ` ✳ `, ` # ` and table pipes before typing |
 | Bottom grey line | The remembered target window — where the text will go |
 | Status line | Progress, character count, and any error reason |
 
+### Markdown cleanup
+
+Text copied from web pages, chat assistants or note apps is often **Markdown source** rather than plain text, so typing it verbatim produces things like `✳**Frame generation**：…`.
+
+With **自动清洗 Markdown 符号** checked (the default), the following is stripped before typing:
+
+| Input | Output |
+| --- | --- |
+| `**bold**`, `__bold__`, `~~strike~~` | `bold`, `bold`, `strike` |
+| `*italic*`, `_italic_` | `italic` |
+| `## Heading` | `Heading` |
+| `- item`, `* item` | `item` (indentation kept) |
+| `> quote` | `quote` |
+| `[text](https://…)`, `![img](a.png)` | `text`, `img` |
+| Table data rows (｜ a ｜ b ｜) | Pipes dropped, inner pipes become spaces |
+| Table divider row (｜---｜---｜) | Dropped entirely |
+| Inline code `` `code` `` | `code` |
+| Ornaments `✳ ✱ ✲ ✻ ✼ ✨ ✅` | removed |
+| Zero-width chars, 3+ blank lines | removed / collapsed to one |
+
+Deliberately untouched: arithmetic like `2*3*4` and identifiers like `snake_case_name` — a lone `*` or `_` only counts as emphasis when it is not adjacent to a word character.
+
+The second line of the window shows `剪贴板 83 字 → 清洗后 78 字` and previews the result. Uncheck the box to type the clipboard verbatim.
 ### Window position
 
 - Opens at the bottom-right, 24 px from the edges, clear of the taskbar
